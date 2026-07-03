@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red, White & Booze — Tournament HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1A36;
+  --navy-2:#182A55;
+  --navy-3:#22376B;
+  --red:#E8434A;
+  --red-dark:#C22F38;
+  --cream:#F6EEDD;
+  --cream-dim:#E9DFC8;
+  --gold:#F2B441;
+  --blue:#5B87C6;
+  --ink:#1B2340;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Barlow',sans-serif;
+  background:
+    radial-gradient(2px 2px at 12% 18%, rgba(246,238,221,.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 9%, rgba(246,238,221,.4) 50%, transparent 51%),
+    radial-gradient(2px 2px at 55% 30%, rgba(242,180,65,.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 32% 62%, rgba(246,238,221,.35) 50%, transparent 51%),
+    radial-gradient(2px 2px at 90% 48%, rgba(246,238,221,.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 85%, rgba(242,180,65,.4) 50%, transparent 51%),
+    radial-gradient(2px 2px at 68% 78%, rgba(246,238,221,.35) 50%, transparent 51%),
+    linear-gradient(180deg,#0B1530 0%, #0E1A36 45%, #13224A 100%);
+  background-attachment:fixed;
+  color:var(--cream);
+  min-height:100vh;
+}
+
+/* ---------- Header poster ---------- */
+header{
+  text-align:center;
+  padding:34px 16px 0;
+  position:relative;
+}
+.est{
+  font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:.45em;
+  text-transform:uppercase;
+  font-size:.8rem;
+  color:var(--gold);
+}
+h1.title{
+  font-family:'Rye',serif;
+  font-weight:400;
+  font-size:clamp(2rem, 7vw, 4.2rem);
+  line-height:1.05;
+  margin:.35em 0 .15em;
+  color:var(--cream);
+  text-shadow:0 3px 0 var(--red-dark), 0 6px 18px rgba(0,0,0,.5);
+}
+h1.title .amp{color:var(--red)}
+.subtitle{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.3em;
+  font-size:clamp(.75rem,2.4vw,1rem);
+  color:var(--cream-dim);
+}
+.bunting{
+  margin-top:22px;
+  height:14px;
+  background:repeating-linear-gradient(90deg,
+    var(--red) 0 40px, var(--cream) 40px 80px, var(--blue) 80px 120px);
+  border-top:3px solid var(--gold);
+  border-bottom:3px solid var(--gold);
+}
+
+/* ---------- Tabs ---------- */
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:18px 12px 6px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:linear-gradient(180deg, rgba(11,21,48,.96), rgba(11,21,48,.88));
+  backdrop-filter:blur(6px);
+}
+.tab-btn{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-weight:700;
+  font-size:1rem;
+  color:var(--cream);
+  background:var(--navy-2);
+  border:2px solid var(--navy-3);
+  border-radius:999px;
+  padding:9px 18px;
+  cursor:pointer;
+  transition:transform .12s ease, background .12s ease, border-color .12s;
+}
+.tab-btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.tab-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tab-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+
+main{max-width:980px;margin:0 auto;padding:18px 16px 90px}
+section.tab{display:none}
+section.tab.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+h2.section-title{
+  font-family:'Rye',serif;
+  font-weight:400;
+  font-size:clamp(1.4rem,4vw,2rem);
+  color:var(--gold);
+  text-align:center;
+  margin:18px 0 6px;
+}
+p.section-blurb{
+  text-align:center;
+  color:var(--cream-dim);
+  max-width:620px;
+  margin:0 auto 22px;
+}
+
+/* ---------- Ticket cards ---------- */
+.card{
+  background:var(--cream);
+  color:var(--ink);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  padding:20px 22px;
+  margin-bottom:18px;
+  position:relative;
+  border:2px solid rgba(27,35,64,.15);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:2px dashed rgba(27,35,64,.25);
+  border-radius:10px;
+  pointer-events:none;
+}
+.card > *{position:relative}
+.game-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.game-emoji{font-size:1.6rem}
+.game-name{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-weight:700;
+  font-size:1.45rem;
+}
+.game-tag{font-style:italic;color:#5b5470;font-size:.95rem}
+.badge{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-size:.78rem;
+  font-weight:700;
+  background:var(--navy);
+  color:var(--cream);
+  border-radius:999px;
+  padding:3px 12px;
+  margin-left:auto;
+}
+.badge.red{background:var(--red)}
+.badge.gold{background:var(--gold);color:var(--ink)}
+.meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin:10px 0 8px;
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:.85rem;
+  font-weight:600;
+  color:#4b537a;
+}
+.rules{margin:8px 0 0 0;padding-left:20px}
+.rules li{margin:5px 0;line-height:1.45}
+.twist{
+  margin-top:12px;
+  background:rgba(232,67,74,.1);
+  border-left:4px solid var(--red);
+  padding:10px 12px;
+  border-radius:0 8px 8px 0;
+  font-size:.97rem;
+}
+.twist strong{color:var(--red-dark)}
+.scoring{
+  margin-top:10px;
+  background:rgba(14,26,54,.07);
+  border-left:4px solid var(--navy);
+  padding:10px 12px;
+  border-radius:0 8px 8px 0;
+  font-size:.97rem;
+}
+.card-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Buttons ---------- */
+.btn{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-weight:700;
+  font-size:.95rem;
+  border:none;
+  border-radius:10px;
+  padding:10px 18px;
+  cursor:pointer;
+  transition:transform .1s ease, filter .12s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-red{background:var(--red);color:#fff}
+.btn-navy{background:var(--navy);color:var(--cream)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--navy)}
+.btn-ghost.on-dark{color:var(--cream);border-color:var(--cream-dim)}
+.btn.done{background:#3f7d4e;color:#fff}
+
+/* ---------- Scoreboard ---------- */
+.player-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.player-form input{
+  font-family:'Barlow',sans-serif;
+  font-size:1rem;
+  padding:10px 14px;
+  border-radius:10px;
+  border:2px solid var(--navy-3);
+  background:var(--navy-2);
+  color:var(--cream);
+  min-width:220px;
+}
+.player-form input::placeholder{color:#8fa0c9}
+.player-form input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.board{display:flex;flex-direction:column;gap:10px}
+.player-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--cream);
+  color:var(--ink);
+  border-radius:12px;
+  padding:12px 16px;
+  box-shadow:var(--shadow);
+  flex-wrap:wrap;
+}
+.player-row.leader{border:3px solid var(--gold)}
+.rank{
+  font-family:'Rye',serif;
+  font-size:1.3rem;
+  width:2.2rem;
+  text-align:center;
+  color:var(--red-dark);
+}
+.pname{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  font-weight:700;
+  font-size:1.2rem;
+  flex:1;
+  min-width:120px;
+}
+.pscore{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:1.5rem;
+  min-width:64px;
+  text-align:right;
+  color:var(--navy);
+}
+.pscore small{font-size:.75rem;letter-spacing:.1em;color:#6a719a}
+.chip{
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  font-family:'Barlow Condensed',sans-serif;
+  padding:7px 11px;
+  cursor:pointer;
+  font-size:.9rem;
+}
+.chip:hover{filter:brightness(1.08)}
+.chip.p1{background:var(--gold);color:var(--ink)}
+.chip.p2{background:var(--blue);color:#fff}
+.chip.p3{background:var(--red);color:#fff}
+.chip.minus{background:#cfc6ae;color:var(--ink)}
+.chip.x{background:transparent;color:#a24;font-size:1rem}
+.empty-note{text-align:center;color:var(--cream-dim);padding:26px;border:2px dashed var(--navy-3);border-radius:12px}
+.champ-banner{
+  display:none;
+  text-align:center;
+  background:linear-gradient(135deg,var(--red) 0%, var(--red-dark) 100%);
+  color:#fff;
+  border-radius:14px;
+  padding:26px 18px;
+  margin-top:20px;
+  box-shadow:var(--shadow);
+}
+.champ-banner.show{display:block;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+.champ-banner .champ-name{font-family:'Rye',serif;font-size:2rem;color:var(--gold)}
+
+/* ---------- Wheel ---------- */
+.wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.wheels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:34px;align-items:start;margin-top:10px}
+.wheel-block{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wheel-block h3{
+  font-family:'Rye',serif;font-weight:400;font-size:1.35rem;color:var(--gold);text-align:center;
+}
+.wheel-sub{color:var(--cream-dim);text-align:center;font-size:.93rem;max-width:340px;margin-top:-6px}
+.wheel-stage{position:relative;width:min(340px,86vw);aspect-ratio:1}
+.wheel-stage svg{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.65,.08,1)}
+.pointer{
+  position:absolute;
+  top:-14px;left:50%;
+  transform:translateX(-50%);
+  font-size:2rem;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));
+  z-index:5;
+}
+.wheel-result{
+  display:none;
+  background:var(--cream);
+  color:var(--ink);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  padding:18px 22px;
+  text-align:center;
+  max-width:460px;
+}
+.wheel-result.show{display:block;animation:pop .45s ease}
+.wheel-result .wr-kind{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  font-weight:700;
+  font-size:.85rem;
+}
+.wheel-result .wr-kind.punishment{color:var(--red-dark)}
+.wheel-result .wr-kind.reward{color:#2c7a3f}
+.wheel-result .wr-kind.modifier{color:#2f5aa8}
+.wheel-result .wr-text{font-size:1.25rem;font-weight:600;margin-top:6px}
+
+/* ---------- Court-Martial ---------- */
+.court-stage{max-width:560px;margin:0 auto;text-align:center}
+.verdict-card{
+  display:none;
+  background:var(--cream);
+  color:var(--ink);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  padding:24px;
+  margin-top:20px;
+  position:relative;
+  border:3px solid var(--red-dark);
+}
+.verdict-card.show{display:block;animation:pop .5s ease}
+.verdict-kicker{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;letter-spacing:.25em;font-weight:700;font-size:.8rem;color:var(--red-dark);
+}
+.verdict-name{font-family:'Rye',serif;font-size:1.8rem;margin:6px 0;color:var(--navy)}
+.verdict-charge{font-style:italic;color:#5b5470;font-size:.95rem}
+.verdict-sentence{
+  margin-top:14px;background:rgba(232,67,74,.1);border-left:4px solid var(--red);
+  padding:12px 14px;border-radius:0 8px 8px 0;font-size:1.1rem;font-weight:600;text-align:left;
+}
+.verdict-note{margin-top:10px;font-size:.85rem;color:#6a719a}
+
+/* ---------- Firework round ---------- */
+.firework-box{
+  background:var(--navy-2);
+  border:2px solid var(--navy-3);
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  margin-top:26px;
+}
+.firework-box h3{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+#fireworkResult{margin:14px auto 0;max-width:520px;font-size:1.1rem;line-height:1.5;display:none}
+#fireworkResult.show{display:block;animation:pop .4s ease}
+
+/* ---------- House rules ---------- */
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.rule-card{background:var(--cream);color:var(--ink);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.rule-card h3{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--red-dark);
+  margin-bottom:6px;
+}
+.rule-card p{line-height:1.5;font-size:.97rem}
+.safety{
+  margin-top:22px;
+  border:2px solid var(--gold);
+  border-radius:12px;
+  padding:14px 18px;
+  color:var(--cream-dim);
+  font-size:.93rem;
+  line-height:1.55;
+  text-align:center;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-size:.75rem;
+  color:#7688b4;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  #wheelSvg{transition:transform .5s ease}
+}
+@media (max-width:560px){
+  .player-row{gap:8px}
+  .badge{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="est">★ Est. 1776 · One Night Only ★</div>
+  <h1 class="title">Red, White <span class="amp">&amp;</span> Booze</h1>
+  <div class="subtitle">The Star-Spangled Games · Tournament Headquarters</div>
+  <div class="bunting" aria-hidden="true"></div>
+</header>
+
+<nav aria-label="Sections">
+  <button class="tab-btn active" data-tab="scoreboard">🏆 Scoreboard</button>
+  <button class="tab-btn" data-tab="lineup">🎮 Game Lineup</button>
+  <button class="tab-btn" data-tab="wheel">🎡 The Wheels</button>
+  <button class="tab-btn" data-tab="court">⚖️ Court-Martial</button>
+  <button class="tab-btn" data-tab="rules">📜 House Rules</button>
+</nav>
+
+<main>
+
+<!-- ================= SCOREBOARD ================= -->
+<section id="scoreboard" class="tab active">
+  <h2 class="section-title">The Leaderboard</h2>
+  <p class="section-blurb">Add your patriots below. After each game, tap 🥇 🥈 🥉 next to the finishers to award points (3 / 2 / 1). Most points at the end of the night is crowned the Star-Spangled Champion.</p>
+
+  <div class="player-form">
+    <input type="text" id="playerInput" placeholder="Patriot name (e.g. Toby)" maxlength="20" autocomplete="off">
+    <button class="btn btn-red" id="addPlayerBtn">Enlist Player</button>
+  </div>
+
+  <div class="board" id="board"></div>
+  <div class="empty-note" id="emptyNote">No patriots enlisted yet. Add everyone who's playing tonight — the revolution needs you.</div>
+
+  <div class="card-actions" style="justify-content:center;margin-top:22px">
+    <button class="btn btn-gold" id="crownBtn">👑 Crown the Champion</button>
+    <button class="btn btn-ghost on-dark" id="resetBtn">Reset Tournament</button>
+  </div>
+
+  <div class="champ-banner" id="champBanner">
+    <div style="font-size:2rem">🎆 🦅 🎆</div>
+    <div style="font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.25em;margin:6px 0">Your Star-Spangled Champion</div>
+    <div class="champ-name" id="champName"></div>
+    <div style="margin-top:8px;font-size:.95rem">Everyone else raises a glass. The champion gets first pick of the leftover snacks and bragging rights until Labor Day.</div>
+  </div>
+</section>
+
+<!-- ================= LINEUP ================= -->
+<section id="lineup" class="tab">
+  <h2 class="section-title">Tonight's Lineup</h2>
+  <p class="section-blurb">Eight official events, played in order (or shuffle if the crowd demands it). Podium finishers earn 3 / 2 / 1 points on the Scoreboard, and the finale pays double. <strong style="color:var(--gold)">Between every event:</strong> spin the Wheel of Democracy, then Court-Martial whoever sits at the bottom of the leaderboard. Fire off a Firework Round whenever the energy dips.</p>
+  <div class="card-actions" style="justify-content:center;margin-bottom:18px">
+    <button class="btn btn-navy" id="pickStarterBtn">🎲 Who goes first?</button>
+    <span id="starterResult" style="align-self:center;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:.05em;color:var(--gold)"></span>
+  </div>
+  <div id="gameList"></div>
+
+  <div class="firework-box">
+    <h3>🎇 Firework Round</h3>
+    <p style="color:var(--cream-dim)">A quick-strike bonus challenge between games. Winner takes +1 point. Hit the fuse.</p>
+    <div style="margin-top:12px"><button class="btn btn-red" id="fireworkBtn">Light the Fuse</button></div>
+    <div id="fireworkResult"></div>
+  </div>
+</section>
+
+<!-- ================= WHEELS ================= -->
+<section id="wheel" class="tab">
+  <h2 class="section-title">The Wheels of Fate</h2>
+  <p class="section-blurb">Two wheels, two jobs. The <strong style="color:var(--gold)">Wheel of Democracy</strong> spins once between every event — the whole table lives with the result. The <strong style="color:var(--gold)">Wheel of Judgment</strong> is personal: lose a game, ride the bus, score a zero — you spin it alone.</p>
+  <div class="wheels-grid">
+
+    <div class="wheel-block">
+      <h3>🗳️ Wheel of Democracy</h3>
+      <p class="wheel-sub">One mandatory spin between every event. Modifiers change the next game; punishments and rewards hit immediately. The people have spoken.</p>
+      <div class="wheel-stage">
+        <div class="pointer" aria-hidden="true">🔻</div>
+        <svg id="democracySvg" viewBox="0 0 300 300" role="img" aria-label="Wheel of Democracy"></svg>
+      </div>
+      <button class="btn btn-navy" id="spinDemocracyBtn" style="font-size:1.05rem;padding:12px 26px">Spin for the People</button>
+      <div class="wheel-result" id="democracyResult">
+        <div class="wr-kind" id="dKind"></div>
+        <div class="wr-text" id="dText"></div>
+      </div>
+    </div>
+
+    <div class="wheel-block">
+      <h3>⚖️ Wheel of Judgment</h3>
+      <p class="wheel-sub">For individual sinners only: game losers, bus riders, zero-scorers, and Cage drinkers. Mostly punishments, a few golden tickets.</p>
+      <div class="wheel-stage">
+        <div class="pointer" aria-hidden="true">🔻</div>
+        <svg id="judgmentSvg" viewBox="0 0 300 300" role="img" aria-label="Wheel of Judgment"></svg>
+      </div>
+      <button class="btn btn-red" id="spinJudgmentBtn" style="font-size:1.05rem;padding:12px 26px">Face Judgment</button>
+      <div class="wheel-result" id="judgmentResult">
+        <div class="wr-kind" id="jKind"></div>
+        <div class="wr-text" id="jText"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= COURT-MARTIAL ================= -->
+<section id="court" class="tab">
+  <h2 class="section-title">The Court-Martial</h2>
+  <p class="section-blurb">After every event, the patriot sitting at the <strong style="color:var(--gold)">bottom of the leaderboard</strong> stands trial for Insufficient Patriotism. The sentences in this courtroom are severe. Freedom Passes are <em>not</em> valid here.</p>
+  <div class="court-stage">
+    <button class="btn btn-red" id="conveneBtn" style="font-size:1.15rem;padding:14px 34px">🔨 Convene the Court-Martial</button>
+    <div class="verdict-card" id="verdictCard">
+      <div class="verdict-kicker">★ The Tribunal Finds ★</div>
+      <div class="verdict-name" id="verdictName"></div>
+      <div class="verdict-charge" id="verdictCharge">GUILTY of Insufficient Patriotism — lowest score after the last event.</div>
+      <div class="verdict-sentence" id="verdictSentence"></div>
+      <div class="card-actions" style="justify-content:center">
+        <button class="btn btn-ghost" id="appealBtn">📜 File an Appeal</button>
+      </div>
+      <div class="verdict-note" id="verdictNote">One appeal per trial: the sentence is re-rolled, but the appellant pays a 1-sip filing fee and the new sentence is FINAL.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RULES ================= -->
+<section id="rules" class="tab">
+  <h2 class="section-title">House Rules of the Republic</h2>
+  <p class="section-blurb">These rules are in effect all night, across every game. Violations are punishable by sips or the Wheel of Judgment — house's choice.</p>
+  <div class="rule-grid" id="ruleGrid"></div>
+  <div class="safety">
+    🇺🇸 <strong>Drink like a patriot, not a casualty.</strong> Every "drink" means a sip, not a chug — pace yourselves for all eight events. Water counts as a Freedom Beverage and anyone can sub in soda or seltzer at any time with zero shame. Nobody drives tonight. Take care of your fellow patriots.
+  </div>
+</section>
+
+</main>
+
+<footer>★ Red, White &amp; Booze · Liberty · Justice · Rage Cage For All ★</footer>
+
+<script>
+/* ================= STATE ================= */
+const store = {
+  load(){ try{ return JSON.parse(localStorage.getItem('rwb-state')) }catch(e){ return null } },
+  save(s){ try{ localStorage.setItem('rwb-state', JSON.stringify(s)) }catch(e){} }
+};
+let state = store.load() || { players: [], played: [] };
+function persist(){ store.save(state); }
+
+/* ================= TABS ================= */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.tab').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================= SCOREBOARD ================= */
+const board = document.getElementById('board');
+const emptyNote = document.getElementById('emptyNote');
+const playerInput = document.getElementById('playerInput');
+
+function addPlayer(){
+  const name = playerInput.value.trim();
+  if(!name) return;
+  if(state.players.some(p => p.name.toLowerCase() === name.toLowerCase())){
+    playerInput.value = ''; return;
+  }
+  state.players.push({ name, score: 0 });
+  playerInput.value = '';
+  persist(); renderBoard();
+}
+document.getElementById('addPlayerBtn').addEventListener('click', addPlayer);
+playerInput.addEventListener('keydown', e => { if(e.key === 'Enter') addPlayer(); });
+
+function renderBoard(){
+  const sorted = [...state.players].sort((a,b) => b.score - a.score);
+  emptyNote.style.display = state.players.length ? 'none' : 'block';
+  board.innerHTML = '';
+  sorted.forEach((p, i) => {
+    const idx = state.players.indexOf(p);
+    const row = document.createElement('div');
+    row.className = 'player-row' + (i === 0 && p.score > 0 ? ' leader' : '');
+    row.innerHTML =
+      '<div class="rank">' + (i+1) + '</div>' +
+      '<div class="pname">' + esc(p.name) + (i === 0 && p.score > 0 ? ' 👑' : '') + '</div>' +
+      '<div class="pscore">' + p.score + ' <small>PTS</small></div>' +
+      '<button class="chip p1" data-i="' + idx + '" data-n="3" title="1st place">🥇 +3</button>' +
+      '<button class="chip p2" data-i="' + idx + '" data-n="2" title="2nd place">🥈 +2</button>' +
+      '<button class="chip p3" data-i="' + idx + '" data-n="1" title="3rd place / bonus">🥉 +1</button>' +
+      '<button class="chip minus" data-i="' + idx + '" data-n="-1" title="Remove a point">−1</button>' +
+      '<button class="chip x" data-x="' + idx + '" title="Remove player">✕</button>';
+    board.appendChild(row);
+  });
+}
+board.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.n !== undefined){
+    const p = state.players[+b.dataset.i];
+    p.score = Math.max(0, p.score + (+b.dataset.n));
+    persist(); renderBoard();
+  } else if(b.dataset.x !== undefined){
+    if(b.dataset.armed === '1'){
+      state.players.splice(+b.dataset.x, 1);
+      persist(); renderBoard();
+    } else {
+      b.dataset.armed = '1';
+      b.textContent = 'Sure?';
+      b.style.background = 'var(--red)';
+      b.style.color = '#fff';
+      setTimeout(() => {
+        if(b.isConnected){
+          b.dataset.armed = '';
+          b.textContent = '✕';
+          b.style.background = '';
+          b.style.color = '';
+        }
+      }, 3000);
+    }
+  }
+});
+function esc(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+document.getElementById('crownBtn').addEventListener('click', () => {
+  if(!state.players.length) return;
+  const top = Math.max(...state.players.map(p => p.score));
+  const champs = state.players.filter(p => p.score === top).map(p => p.name);
+  document.getElementById('champName').textContent = champs.join(' & ');
+  document.getElementById('champBanner').classList.add('show');
+  document.getElementById('champBanner').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+const resetBtn = document.getElementById('resetBtn');
+let resetArmed = false, resetTimer = null;
+resetBtn.addEventListener('click', () => {
+  if(resetArmed){
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    resetBtn.textContent = 'Reset Tournament';
+    resetBtn.classList.remove('btn-red');
+    resetBtn.classList.add('btn-ghost','on-dark');
+    state = { players: [], played: [] };
+    persist(); renderBoard(); renderGames();
+    document.getElementById('champBanner').classList.remove('show');
+  } else {
+    resetArmed = true;
+    resetBtn.textContent = '⚠ Tap again to wipe everything';
+    resetBtn.classList.remove('btn-ghost','on-dark');
+    resetBtn.classList.add('btn-red');
+    resetTimer = setTimeout(() => {
+      resetArmed = false;
+      resetBtn.textContent = 'Reset Tournament';
+      resetBtn.classList.remove('btn-red');
+      resetBtn.classList.add('btn-ghost','on-dark');
+    }, 3500);
+  }
+});
+
+/* ================= GAME LINEUP ================= */
+const GAMES = [
+  {
+    id:'liberty-cup', emoji:'👑', name:'Event 1 · The Cup of Liberty', tag:'Kings Cup, but the crown weighs heavy',
+    gear:'1 deck of cards · 1 big center cup', players:'3+',
+    rules:[
+      'Spread a full deck face-down in a ring around one empty center cup. Take turns drawing.',
+      '2 = You (pick a drinker) · 3 = Me · 4 = Floor, last to touch it drinks · 5 = Guys drink · 6 = Ladies drink · 7 = Heaven, last hand up drinks · 8 = Mate, pick a drinking buddy · 9 = Rhyme · 10 = Categories · J = Make a rule · Q = Question Master · K = Pour some of your drink into the center cup.',
+      'Whoever draws the FOURTH King drinks the Cup of Liberty. All of it.'
+    ],
+    twist:'The Cup of Liberty drinker takes one for the team — award them +2 sacrifice points on the Scoreboard. Heroes get remembered.',
+    scoring:'Warm-up event, no podium. Cup drinker earns +2 bravery points. Rules made on Jacks stay active for the REST OF THE NIGHT.'
+  },
+  {
+    id:'uno-golf', emoji:'⛳', name:'Event 2 · Uno Golf Invitational', tag:'Low score wins. High score spins.',
+    gear:'1 Uno deck · a scorepad', players:'2–8',
+    rules:[
+      'Play 5 quick "holes" (rounds) of standard Uno.',
+      'When someone goes out, everyone else counts the cards left in their hand — that number is your stroke count for the hole. Going out = 0 strokes.',
+      'Lowest total strokes after 5 holes wins the green jacket.'
+    ],
+    twist:'Get hit with a Draw 4: take a sip and salute the dealer. Play any Wild without declaring "FREEDOM!" first: take a sip.',
+    scoring:'Podium takes 3 / 2 / 1. Worst golfer of the night spins the Wheel of Judgment.'
+  },
+  {
+    id:'scattergories', emoji:'📝', name:'Event 3 · Star-Spangled Scattergories', tag:'Think fast, drink faster',
+    gear:'Paper + pens · a timer · a letter die or letter generator', players:'3+',
+    rules:[
+      'Play 3 rounds, 90 seconds each. Roll a letter, everyone writes an answer starting with it for every category.',
+      'Tonight\u2019s categories: Things at a BBQ · American cities · Things that explode · Excuses for being late · Things in a cooler · Song titles · Presidents or celebrities · Bad tattoo ideas · Words your grandma uses · Beach items.',
+      'Duplicate answers cancel out. One point per unique surviving answer. Most points after 3 rounds wins.'
+    ],
+    twist:'Defend a nonsense answer to a group vote and LOSE the vote: take a sip. Score ZERO in any round: spin the Wheel of Judgment.',
+    scoring:'Podium takes 3 / 2 / 1.'
+  },
+  {
+    id:'liars-dice', emoji:'🎲', name:'Event 4 · Dishonest Abe (Liar\u2019s Dice)', tag:'Honesty is not the policy',
+    gear:'5 dice + 1 cup per player', players:'3–6',
+    rules:[
+      'Everyone shakes 5 dice under their cup and peeks at their own roll.',
+      'Take turns bidding on the total dice across the WHOLE table: "four 5s" means at least four 5s exist among everyone. Each bid must raise the count or the face.',
+      'Instead of bidding, you may call "LIAR!" — everyone lifts their cup. If the bid was good, the caller loses a die; if it was a bluff, the bidder loses one.',
+      'Last player holding dice wins.'
+    ],
+    twist:'Lose a die: take a sip. Get eliminated: stand, salute, and deliver a dramatic one-line farewell to the table.',
+    scoring:'3 / 2 / 1 by order of survival.'
+  },
+  {
+    id:'ride-the-bus', emoji:'🚌', name:'Event 5 · Ride the Bus', tag:'Public transit, private suffering',
+    gear:'1 deck of cards', players:'3–8',
+    rules:[
+      'Phase 1 — the dealer asks each player, one card at a time: Red or Black? Higher or Lower? In or Out(side your first two)? Guess the Suit? Wrong = drink. Right = hand out a drink. Keep your 4 cards.',
+      'Phase 2 — deal a face-down pyramid (5-4-3-2-1 rows, drinks double each row up). Flip one card at a time; match it from your hand to hand out that row\u2019s drinks. First players to empty their hands are safe.',
+      'The player left holding the most cards RIDES THE BUS: flip cards one at a time from a fresh pile. Hit a face card = drink and start over. Clear a full run to escape.'
+    ],
+    twist:'The bus rider spins the Wheel of Judgment after surviving. Clear the bus in under 2 minutes and earn +1 pity point for grace under pressure.',
+    scoring:'First three players to empty their hands in the pyramid take 3 / 2 / 1.'
+  },
+  {
+    id:'rage-cage', emoji:'🥤', name:'Event 6 · Rage Cage', tag:'Bounce. Stack. Panic.',
+    gear:'20+ cups · 2 ping-pong balls · table', players:'4+',
+    rules:[
+      'Cluster cups in the table center, each with a small pour. One full cup in the middle — the CAGE.',
+      'Two players on opposite sides bounce a ball into an empty cup. Sink it first try: pass your cup-and-ball to ANYONE. Otherwise it passes left.',
+      'If the ball catches up to you (someone stacks their cup into yours): drink a center cup, then start bouncing to escape.',
+      'When only the Cage remains, its unlucky drinker chugs it.'
+    ],
+    twist:'The Cage drinker spins the Wheel of Judgment. Sink three first-try bounces in one game: +1 sharpshooter point.',
+    scoring:'Keep an honor-system tally of times stacked. Fewest stacks takes the podium, 3 / 2 / 1.'
+  },
+  {
+    id:'hues-cues', emoji:'🎨', name:'Event 7 · Hues and Cues: True Colors', tag:'Fifty shades of red, white & blue',
+    gear:'Hues and Cues board game', players:'3–10',
+    rules:[
+      'On your turn, draw a secret color and give a ONE-word clue. Everyone places a pawn on the color grid.',
+      'Give a second, two-word clue; everyone places a second pawn.',
+      'Score points for pawns near the target; the cue-giver scores for every pawn inside the frame. Play until everyone has given 2 cues.'
+    ],
+    twist:'Place a pawn completely outside the scoring frame: 1 sip. Cue-giver who lands ZERO pawns in the frame: 2 sips for criminally bad cueing.',
+    scoring:'Podium takes 3 / 2 / 1.'
+  },
+  {
+    id:'cliffhanger', emoji:'🪙', name:'FINALE · Cliffhanger', tag:'The coin slide. Double points. No mercy.',
+    gear:'1 coin or poker chip · a long table', players:'everyone',
+    rules:[
+      'One at a time, slide the coin from the far end of the table toward the opposite edge.',
+      '3 slides per player per round; your BEST slide counts. Closest to the edge without falling off wins the round.',
+      'Play 3 rounds. Most round wins takes the finale (ties go to a sudden-death slide-off).'
+    ],
+    twist:'Coin off the table: 1 sip and that slide is void. Coin HANGING over the edge: "Liberty Overhang" — instant round win, and hand out 2 sips like a champion.',
+    scoring:'DOUBLE POINTS: 6 / 4 / 2 for the podium. Last place takes one final spin of the Wheel of Judgment.'
+  }
+];
+
+const gameList = document.getElementById('gameList');
+function renderGames(){
+  gameList.innerHTML = '';
+  GAMES.forEach(g => {
+    const played = state.played.includes(g.id);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="game-head"><span class="game-emoji">' + g.emoji + '</span>' +
+      '<span class="game-name">' + g.name + '</span>' +
+      '<span class="badge ' + (g.id === 'cliffhanger' ? 'gold' : (g.id === 'liberty-cup' ? 'red' : '')) + '">' +
+      (g.id === 'cliffhanger' ? '2× points' : (g.id === 'liberty-cup' ? 'warm-up' : 'official event')) + '</span></div>' +
+      '<div class="game-tag">' + g.tag + '</div>' +
+      '<div class="meta-row"><span>🧰 ' + g.gear + '</span><span>👥 ' + g.players + '</span></div>' +
+      '<ul class="rules">' + g.rules.map(r => '<li>' + r + '</li>').join('') + '</ul>' +
+      '<div class="twist"><strong>🎆 The Twist:</strong> ' + g.twist + '</div>' +
+      '<div class="scoring"><strong>🏆 Scoring:</strong> ' + g.scoring + '</div>' +
+      '<div class="card-actions"><button class="btn ' + (played ? 'done' : 'btn-navy') + '" data-played="' + g.id + '">' +
+      (played ? '✓ Played' : 'Mark as Played') + '</button></div>';
+    gameList.appendChild(card);
+  });
+}
+gameList.addEventListener('click', e => {
+  const b = e.target.closest('button[data-played]'); if(!b) return;
+  const id = b.dataset.played;
+  const i = state.played.indexOf(id);
+  if(i >= 0) state.played.splice(i, 1); else state.played.push(id);
+  persist(); renderGames();
+});
+
+/* Who goes first */
+document.getElementById('pickStarterBtn').addEventListener('click', () => {
+  const out = document.getElementById('starterResult');
+  if(!state.players.length){ out.textContent = 'Enlist players on the Scoreboard first!'; return; }
+  const p = state.players[Math.floor(Math.random() * state.players.length)];
+  out.textContent = '🇺🇸 ' + p.name + ' goes first!';
+});
+
+/* ================= FIREWORK ROUNDS ================= */
+const FIREWORKS = [
+  '🥤 <strong>Flip Cup Faceoff:</strong> host picks two players for a head-to-head flip cup duel. Loser sips, winner takes +1 point.',
+  '🗺️ <strong>State of Emergency:</strong> around the circle naming U.S. states. Hesitate 3 seconds or repeat one — you\u2019re out and you sip. Last patriot standing takes +1.',
+  '🔍 <strong>Scavenger Sprint:</strong> first player to return holding something red, white, AND blue takes +1. GO.',
+  '👁️ <strong>Summit Stare-Down:</strong> current leader vs. current last place in a staring contest. Loser sips, winner takes +1.',
+  '✊ <strong>Rock-Paper-Scissors Nationals:</strong> lightning bracket, best of one. The national champion takes +1 and hands out 3 sips.',
+  '🧠 <strong>Trivia Strike:</strong> host asks one America question (capitals, presidents, movies — host\u2019s choice). First correct answer takes +1; confident wrong answers sip.',
+  '🎵 <strong>Musical Salute:</strong> one player hums a patriotic tune or famous movie/game theme. First to name it takes +1 and hums the next one.',
+  '🪙 <strong>Coin Flip Gauntlet:</strong> everyone calls 3 coin flips against the host. Most correct calls takes +1; a perfect 0/3 spins the Wheel of Judgment.'
+];
+let lastFirework = -1;
+document.getElementById('fireworkBtn').addEventListener('click', () => {
+  let i;
+  do { i = Math.floor(Math.random() * FIREWORKS.length); } while(i === lastFirework && FIREWORKS.length > 1);
+  lastFirework = i;
+  const el = document.getElementById('fireworkResult');
+  el.innerHTML = FIREWORKS[i];
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+});
+
+/* ================= THE WHEELS ================= */
+const JUDGMENT_SEGMENTS = [
+  { label:'3 SIPS',      kind:'punishment', text:'Take 3 patriotic sips. Savor the freedom.' },
+  { label:'WENCH',       kind:'punishment', text:'You are the Beverage Wench: fetch everyone\u2019s drinks and snacks until the next game ends.' },
+  { label:'ACCENT',      kind:'punishment', text:'Speak in your finest Southern accent for the entire next game. Slipping costs a sip.' },
+  { label:'FREEDOM',     kind:'reward',     text:'🗽 FREEDOM! You earned an extra Immunity — bank it and skip any one future punishment (Court-Martial excluded).' },
+  { label:'TOAST',       kind:'punishment', text:'Stand and deliver a 30-second toast to America. Sincerity optional, eye contact mandatory.' },
+  { label:'PUSH-UPS',    kind:'punishment', text:'10 push-ups while the group hums the Star-Spangled Banner. They will hum badly.' },
+  { label:'WATERFALL',   kind:'punishment', text:'Waterfall! You start drinking, everyone follows, nobody stops before the person to their right.' },
+  { label:'GOLD',        kind:'reward',     text:'🎫 GOLDEN TICKET: hand out 5 sips, split among your rivals however you like.' },
+  { label:'SOCK HANDS',  kind:'punishment', text:'Wear socks on your hands for the entire next game. Yes, even for cards.' },
+  { label:'EAGLE',       kind:'punishment', text:'Perform your loudest, most majestic bald eagle screech. The table must approve or you go again.' },
+  { label:'WHISPER',     kind:'punishment', text:'Whisper everything you say until the next game ends. Raise your voice, take a sip.' },
+  { label:'STEAL',       kind:'reward',     text:'💰 HIGHWAY ROBBERY: steal 1 point from any player on the Scoreboard. Choose your enemy.' }
+];
+
+const DEMOCRACY_SEGMENTS = [
+  { label:'2× POINTS',  kind:'modifier',   text:'⚡ DOUBLE UP: the next event pays double podium points — 6 / 4 / 2. Sweat accordingly.' },
+  { label:'TAXES',      kind:'punishment', text:'💸 TAX SEASON: everyone currently in the TOP half of the leaderboard takes a sip. Wealth redistribution in action.' },
+  { label:'LEFTY',      kind:'modifier',   text:'✋ LEFTY LAW: everyone plays the next event with their non-dominant hand wherever physically possible. Enforcement is a group effort.' },
+  { label:'OPEN BAR',   kind:'reward',     text:'🍻 OPEN BAR: the spinner hands out 5 sips however they like, and takes +1 point for their civic duty.' },
+  { label:'MUZZLE',     kind:'modifier',   text:'🤐 THE MUZZLE: the current leader plays the entire next event in total silence. Every word costs a sip.' },
+  { label:'ANTHEM',     kind:'punishment', text:'🎤 GROUP ANTHEM: everyone belts one verse of any patriotic song, together, right now. Group votes the least committed singer — 2 sips.' },
+  { label:'UNDERDOG',   kind:'modifier',   text:'🐕 UNDERDOG CLAUSE: the player currently in last place starts the next event with +2 bonus points. America loves a comeback.' },
+  { label:'HAT LAW',    kind:'modifier',   text:'🎩 HAT LAW: everyone must wear something on their head for the next event. Bare heads take a sip on sight.' },
+  { label:'WATERFALL',  kind:'punishment', text:'🌊 NATIONAL WATERFALL: the spinner starts, everyone follows, nobody stops before the person to their right.' },
+  { label:'REVERSE',    kind:'modifier',   text:'🙃 UPSIDE DOWN: in the next event, podium points go to the BOTTOM three finishers — 3 to dead last, 2 and 1 above them. Lose gloriously.' },
+  { label:'TEAM UP',    kind:'modifier',   text:'🤝 DRAFT DAY: the next event is played in random pairs (draw names). Podium pairs split the points, rounded up.' },
+  { label:'HYDRATE',    kind:'reward',     text:'💧 FREEDOM BEVERAGE: everyone drinks water — yes, really. First to finish a full glass takes +1 point. Tomorrow-you salutes.' }
+];
+
+const KIND_LABELS = { punishment:'☠ Punishment ☠', reward:'★ Reward ★', modifier:'⚙ Event Modifier ⚙' };
+
+function buildWheel(svgId, segments){
+  const svg = document.getElementById(svgId);
+  const cx = 150, cy = 150, r = 144;
+  let punIdx = 0, parts = '';
+  segments.forEach((s, i) => {
+    const a0 = (i * 30) * Math.PI / 180, a1 = ((i+1) * 30) * Math.PI / 180;
+    const x0 = cx + r * Math.sin(a0), y0 = cy - r * Math.cos(a0);
+    const x1 = cx + r * Math.sin(a1), y1 = cy - r * Math.cos(a1);
+    let fill, textFill;
+    if(s.kind === 'reward'){ fill = '#F2B441'; textFill = '#1B2340'; }
+    else if(s.kind === 'modifier'){ fill = '#F6EEDD'; textFill = '#1B2340'; }
+    else { fill = ['#E8434A','#3D5A8F'][punIdx++ % 2]; textFill = '#F6EEDD'; }
+    const mid = i * 30 + 15;
+    parts += '<path d="M' + cx + ',' + cy + ' L' + x0.toFixed(2) + ',' + y0.toFixed(2) +
+      ' A' + r + ',' + r + ' 0 0 1 ' + x1.toFixed(2) + ',' + y1.toFixed(2) + ' Z" fill="' + fill + '" stroke="#0E1A36" stroke-width="2"/>';
+    parts += '<text x="150" y="34" transform="rotate(' + mid + ' 150 150)" text-anchor="middle" ' +
+      'font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1" fill="' + textFill + '">' + s.label + '</text>';
+  });
+  parts += '<circle cx="150" cy="150" r="26" fill="#F6EEDD" stroke="#0E1A36" stroke-width="3"/>';
+  parts += '<text x="150" y="156" text-anchor="middle" font-size="18">⭐</text>';
+  svg.innerHTML = parts;
+}
+
+function attachSpinner(cfg){
+  buildWheel(cfg.svgId, cfg.segments);
+  let rotation = 0, spinning = false;
+  document.getElementById(cfg.btnId).addEventListener('click', () => {
+    if(spinning) return;
+    spinning = true;
+    document.getElementById(cfg.resultId).classList.remove('show');
+    const i = Math.floor(Math.random() * cfg.segments.length);
+    const target = (360 - (i * 30 + 15) + 360) % 360;
+    const current = ((rotation % 360) + 360) % 360;
+    const jitter = Math.random() * 20 - 10; // stays inside the ±15° segment
+    rotation += ((target - current + 360) % 360) + 360 * 5 + jitter;
+    document.getElementById(cfg.svgId).style.transform = 'rotate(' + rotation + 'deg)';
+    setTimeout(() => {
+      const s = cfg.segments[i];
+      const kindEl = document.getElementById(cfg.kindId);
+      kindEl.textContent = KIND_LABELS[s.kind];
+      kindEl.className = 'wr-kind ' + s.kind;
+      document.getElementById(cfg.textId).textContent = s.text;
+      document.getElementById(cfg.resultId).classList.add('show');
+      spinning = false;
+    }, 4400);
+  });
+}
+
+attachSpinner({ svgId:'judgmentSvg', btnId:'spinJudgmentBtn', resultId:'judgmentResult', kindId:'jKind', textId:'jText', segments:JUDGMENT_SEGMENTS });
+attachSpinner({ svgId:'democracySvg', btnId:'spinDemocracyBtn', resultId:'democracyResult', kindId:'dKind', textId:'dText', segments:DEMOCRACY_SEGMENTS });
+
+/* ================= COURT-MARTIAL ================= */
+const SENTENCES = [
+  '💦 FIRING SQUAD — Stand against a wall (outside!) for 30 seconds while the group opens fire with water guns and spray bottles. You may flinch. You may not flee.',
+  '🧊 POLAR PLUNGE — Dunk your face into a bowl of ice water for 10 full seconds. The group counts. The group counts SLOWLY.',
+  '❄️ ICE AGE — One ice cube goes down the back of your shirt, and it stays until it melts. No wiggling assistance, no shortcuts.',
+  '🥧 PIE OF SHAME — The current leaderboard leader delivers a whipped-cream pie directly to your face. Smile for the commemorative photo.',
+  '🌭 CONDIMENT COURT — The group builds you one cracker stacked with any THREE condiments from the fridge. You eat it, and you say "delicious."',
+  '🥤 MYSTERY MOCKTAIL — The group mixes you a small drink from any three food-safe things in the kitchen. Pickle juice is legal. Hot sauce is legal. Bottoms up.',
+  '🚿 THE SPRINKLER — Run through the sprinkler or take a 10-second hose-down, fully clothed. Patriots do not shiver.',
+  '👗 FASHION VICTIM — The group assembles you an outfit from whatever exists in the house. You wear it for the REST of the night.',
+  '🕵️ THE INTERROGATION — Hold a plank while every player asks you one embarrassing question you must answer honestly. Drop the plank, restart the questions (max 2 restarts, then 2 sips).',
+  '🕺 THE TALENT SHOW — Perform a 60-second interpretive dance to a song the group chooses. Half-hearted effort earns an encore performance.',
+  '🥚 EGG ROULETTE — Three eggs on a plate: two hard-boiled, one raw, prepared in secret by the host. Pick one. Crack it on your own head.',
+  '🗽 THE STATUE — Pose as the Statue of Liberty, drink held high as the torch, for 3 straight minutes while the party continues around you. Arm drops = one restart, then 2 sips.'
+];
+let trial = { appealUsed:false, lastSentence:-1 };
+
+function randomSentence(exclude){
+  let i;
+  do { i = Math.floor(Math.random() * SENTENCES.length); } while(i === exclude && SENTENCES.length > 1);
+  return i;
+}
+
+document.getElementById('conveneBtn').addEventListener('click', () => {
+  const card = document.getElementById('verdictCard');
+  if(!state.players.length){
+    document.getElementById('verdictName').textContent = 'No defendants found';
+    document.getElementById('verdictCharge').textContent = 'The court cannot convene an empty courtroom. Enlist players on the Scoreboard first.';
+    document.getElementById('verdictSentence').style.display = 'none';
+    document.getElementById('appealBtn').style.display = 'none';
+    card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+    return;
+  }
+  const min = Math.min(...state.players.map(p => p.score));
+  const losers = state.players.filter(p => p.score === min);
+  const defendant = losers[Math.floor(Math.random() * losers.length)];
+  const tieNote = losers.length > 1
+    ? 'Tied for last at ' + min + ' pts (' + losers.map(p => esc(p.name)).join(', ') + ') — the gavel falls randomly on:'
+    : 'GUILTY of Insufficient Patriotism — lowest score (' + min + ' pts) after the last event.';
+  trial.lastSentence = randomSentence(-1);
+  trial.appealUsed = false;
+  document.getElementById('verdictName').textContent = defendant.name;
+  document.getElementById('verdictCharge').textContent = tieNote;
+  const sEl = document.getElementById('verdictSentence');
+  sEl.style.display = 'block';
+  sEl.textContent = SENTENCES[trial.lastSentence];
+  const aBtn = document.getElementById('appealBtn');
+  aBtn.style.display = 'inline-block';
+  aBtn.disabled = false;
+  aBtn.textContent = '📜 File an Appeal';
+  document.getElementById('verdictNote').textContent = 'One appeal per trial: the sentence is re-rolled, but the appellant pays a 1-sip filing fee and the new sentence is FINAL.';
+  card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+});
+
+document.getElementById('appealBtn').addEventListener('click', () => {
+  if(trial.appealUsed) return;
+  trial.appealUsed = true;
+  trial.lastSentence = randomSentence(trial.lastSentence);
+  document.getElementById('verdictSentence').textContent = SENTENCES[trial.lastSentence];
+  const aBtn = document.getElementById('appealBtn');
+  aBtn.disabled = true;
+  aBtn.textContent = '⛔ Appeal Denied Forever';
+  document.getElementById('verdictNote').textContent = 'Appeal processed. Filing fee: 1 sip, payable immediately. This sentence is FINAL. The court thanks you for your patriotism.';
+});
+
+/* ================= HOUSE RULES ================= */
+const HOUSE_RULES = [
+  { icon:'🫡', name:'The Anthem Rule', text:'At any moment, any player may silently place a hand over their heart. Last player to notice and follow suit drinks. Limit: once per game, or it gets weird.' },
+  { icon:'🗽', name:'The Freedom Pass', text:'Every player starts the night with ONE Freedom Pass — skip any single drink or punishment, no questions asked. It does NOT work in the Court-Martial courtroom, and it does not refresh. Spend it like it\u2019s 1776.' },
+  { icon:'🦅', name:'Eagle Eye', text:'No real first names during official games. Use "Patriot," titles, or nicknames. Slip up and it\u2019s 1 sip — snitching on name-users is encouraged and protected.' },
+  { icon:'✋', name:'Left Hand of Liberty', text:'During official events, drink with your LEFT hand only. Get caught going righty and it\u2019s 1 sip. Lefties: sorry, you drink righty tonight.' },
+  { icon:'🥂', name:'The Toast Tax', text:'Anyone who utters "I\u2019m not even drunk" or "I could win this sober" immediately takes a sip. The universe demands humility.' },
+  { icon:'💰', name:'The Thief\u2019s Code', text:'Points won or stolen via either Wheel are FINAL. No recounts, no crying in Rage Cage. The Wheel\u2019s word is law.' }
+];
+document.getElementById('ruleGrid').innerHTML = HOUSE_RULES.map(r =>
+  '<div class="rule-card"><h3>' + r.icon + ' ' + r.name + '</h3><p>' + r.text + '</p></div>'
+).join('');
+
+/* ================= INIT ================= */
+renderBoard();
+renderGames();
+</script>
+</body>
+</html>
